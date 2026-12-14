@@ -1,0 +1,34 @@
+/*
+ * SD card over SPI1 for Ubyte STM32WB55CGU6:
+ *   PA5 SCK, PA6 MISO (SD DO), PA7 MOSI (SD DI), PA4 CS
+ * DMAMUX1 requests on STM32WB55: SPI1_RX = 6, SPI1_TX = 7.
+ * DMAMUX1 ch1 is reserved for audio ADC1.
+ */
+#include <zephyr/dt-bindings/dma/stm32_dma.h>
+
+&spi1_miso_pa6 {
+	/delete-property/ bias-pull-down;
+	bias-pull-up;
+};
+
+&spi1 {
+	pinctrl-0 = <&spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpioa 4 GPIO_ACTIVE_LOW>;
+	status = "okay";
+	dmas = <&dmamux1 3 7 (STM32_DMA_PERIPH_TX | STM32_DMA_PRIORITY_HIGH)>,
+	       <&dmamux1 2 6 (STM32_DMA_PERIPH_RX | STM32_DMA_PRIORITY_HIGH)>;
+	dma-names = "tx", "rx";
+
+	sdhc0: sdhc@0 {
+		compatible = "zephyr,sdhc-spi-slot";
+		reg = <0>;
+		status = "okay";
+		mmc {
+			compatible = "zephyr,sdmmc-disk";
+			disk-name = "SD";
+			status = "okay";
+		};
+		spi-max-frequency = <16000000>;
+	};
+};

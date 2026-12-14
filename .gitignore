@@ -1,0 +1,24 @@
+# Zephyr/CMake build outputs
+build/
+build_*/
+out/
+CMakeCache.txt
+CMakeFiles/
+*.ninja
+*.ninja_deps
+*.ninja_log
+
+# Firmware outputs
+*.bin
+*.elf
+*.hex
+*.map
+
+# Python/editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.vscode/*
+!.vscode/settings.json

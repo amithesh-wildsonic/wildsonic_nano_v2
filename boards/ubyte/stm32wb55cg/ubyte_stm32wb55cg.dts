@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/dts-v1/;
+
+#include <st/wb/stm32wb55Xg.dtsi>
+#include <st/wb/stm32wb55cgux-pinctrl.dtsi>
+
+/ {
+	model = "Ubyte STM32WB55CG Evaluation Board";
+	compatible = "ubyte,stm32wb55cg";
+
+	chosen {
+		zephyr,console = &usart1;
+		zephyr,shell-uart = &usart1;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,system-timer = &lptim1;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+		led_red: led_0 {
+			gpios = <&gpioa 15 GPIO_ACTIVE_HIGH>;
+			label = "Ubyte Red LED";
+		};
+		led_green: led_1 {
+			gpios = <&gpiob 4 GPIO_ACTIVE_HIGH>;
+			label = "Ubyte Green LED";
+		};
+		led_blue: led_2 {
+			gpios = <&gpiob 5 GPIO_ACTIVE_HIGH>;
+			label = "Ubyte Blue LED";
+		};
+	};
+
+	aliases {
+		led0 = &led_red;
+		led1 = &led_green;
+		led2 = &led_blue;
+		watchdog0 = &iwdg;
+	};
+};
+
+&clk_hse {
+	status = "okay";
+};
+
+&clk_lse {
+	status = "okay";
+};
+
+&rcc {
+	clocks = <&clk_hse>;
+	clock-frequency = <DT_FREQ_M(32)>;
+	cpu1-prescaler = <1>;
+	cpu2-prescaler = <1>;
+	ahb4-prescaler = <1>;
+	apb1-prescaler = <1>;
+	apb2-prescaler = <1>;
+};
+
+&usart1 {
+	pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+
+&lptim1 {
+	clocks = <&rcc STM32_CLOCK(APB1, 31)>,
+		 <&rcc STM32_SRC_LSE LPTIM1_SEL(3)>;
+	status = "okay";
+};
+
+&adc1_common {
+	st,adc-prescaler = <4>;
+	st,adc-clock-source = "SYNC";
+	status = "okay";
+};
+
+&adc1 {
+	pinctrl-0 = <&adc1_in5_pa0>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&clk_hsi48 {
+	status = "okay";
+};
+
+&clk48 {
+	clocks = <&rcc STM32_SRC_HSI48 CLK48_SEL(0)>;
+};
+
+&rng {
+	status = "okay";
+};

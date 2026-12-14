@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+if BOARD_UBYTE_STM32WB55CG
+
+config BT_STM32_IPM
+	default y
+	depends on BT
+
+endif

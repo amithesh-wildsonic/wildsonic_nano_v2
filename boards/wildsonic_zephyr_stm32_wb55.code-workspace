@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"name": "zephyrproject-4.5.0-rc2",
+			"path": "../../../zephyrproject-4.5.0-rc2"
+		}
+	],
+	"settings": {
+		"terminal.integrated.stickyScroll.enabled": false
+	}
+}

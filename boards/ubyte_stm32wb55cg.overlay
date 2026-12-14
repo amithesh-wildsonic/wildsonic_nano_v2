@@ -1,0 +1,98 @@
+/*
+ * Board-specific audio, clock, DMA, and flash partitions for Ubyte STM32WB55CGU6.
+ *
+ *   Analog Mic OUT -> PA0 (ADC1_IN5)
+ *   TIM2 TRGO      -> ADC1 external trigger (sample clock)
+ *   DMAMUX1 ch1    -> ADC1 (request 5), circular, 16-bit
+ *   PSRAM (QSPI 1-bit SPI) -> PA2 (NCS), PA3 (CLK), PB9 (IO0), PB8 (IO1)
+ */
+#include <zephyr/dt-bindings/dma/stm32_dma.h>
+
+/ {
+	chosen {
+		zephyr,console = &cdc_acm_uart0;
+		zephyr,shell-uart = &cdc_acm_uart0;
+	};
+
+	zephyr,user {
+		io-channels = <&adc1 5>;
+		dmas = <&dmamux1 0 5 (STM32_DMA_PERIPH_RX | STM32_DMA_PRIORITY_VERY_HIGH |
+				      STM32_DMA_PERIPH_16BITS | STM32_DMA_MEM_16BITS |
+				      STM32_DMA_MODE_CYCLIC)>;
+		dma-names = "audio_rx";
+	};
+};
+
+&adc1 {
+	pinctrl-0 = <&adc1_in5_pa0>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&dma1 {
+	status = "okay";
+};
+
+&dmamux1 {
+	status = "okay";
+};
+
+&timers2 {
+	status = "okay";
+};
+
+&clk_hsi48 {
+	status = "okay";
+};
+
+zephyr_udc0: &usb {
+	status = "okay";
+	pinctrl-0 = <&usb_dm_pa11 &usb_dp_pa12>;
+	pinctrl-names = "default";
+
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+&pll {
+	status = "disabled";
+};
+
+&rcc {
+	clocks = <&clk_hse>;
+	clock-frequency = <DT_FREQ_M(64)>;
+	cpu1-prescaler = <1>;
+	cpu2-prescaler = <2>;
+	ahb4-prescaler = <1>;
+	apb1-prescaler = <1>;
+	apb2-prescaler = <1>;
+};
+
+&usart1 {
+	status = "disabled";
+};
+
+/*
+ * STM32WB55CGU6 has 4 KB flash pages and CPU2 secure flash starts at
+ * SFSA = 0xCE (0x080CE000) with BLE_Full installed (or 0x080DB000 for HCI-only).
+ * Place storage (28 KB) and board-serial (4 KB) strictly below 0x080CE000
+ * at 0x000C6000..0x000CDFFF.
+ */
+&flash0 {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		storage_partition: partition@c6000 {
+			label = "storage";
+			reg = <0x000c6000 0x00007000>;
+		};
+
+		board_serial_partition: partition@cd000 {
+			label = "board-serial";
+			reg = <0x000cd000 0x00001000>;
+		};
+	};
+};

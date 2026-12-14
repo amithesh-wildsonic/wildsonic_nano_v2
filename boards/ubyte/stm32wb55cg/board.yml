@@ -1,0 +1,6 @@
+board:
+  name: ubyte_stm32wb55cg
+  full_name: Ubyte STM32WB55CG Evaluation Board
+  vendor: ubyte
+  socs:
+    - name: stm32wb55xx

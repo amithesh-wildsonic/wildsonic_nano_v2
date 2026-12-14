@@ -1,0 +1,29 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "WildSonic STM32WB55"
+    },
+    {
+      "path": "/home/amithesh/workspaces/zephyrproject-4.5.0-rc2",
+      "name": "Zephyr 4.5.0-rc2"
+    }
+  ],
+  "settings": {
+    "zephyr-workbench.westWorkspace": "/home/amithesh/workspaces/zephyrproject-4.5.0-rc2",
+    "zephyr-workbench.toolchain": "zephyr",
+    "zephyr-workbench.sdk": "global",
+    "zephyr-workbench.intellisense.provider": "cpptools",
+    "zephyr-workbench.build.configurations": [
+      {
+        "name": "WB55_PORTING",
+        "board": "ubyte_stm32wb55cg",
+        "active": "true",
+        "default-runner": "jlink",
+        "west-flags": [
+          "WB55_BOOTSTRAP=ON"
+        ]
+      }
+    ]
+  }
+}
